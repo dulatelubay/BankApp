@@ -14,17 +14,17 @@ public abstract class Account {
     }
     public double deposit(double amount) {
         if (amount <= 0) {
-            throw new IllegalArgumentException("Сумма должна быть больше 0, получено: " + amount);
+            throw new InvalidAmountException("Сумма должна быть больше 0, получено: " + amount);
         }
         balance += amount;
         return balance;
     }
-    public double withdraw(double amount) {
+    public double withdraw(double amount) throws InsufficientFundsException{
         if (amount <= 0) {
-            throw new IllegalArgumentException("Сумма должна быть больше 0, получено: " + amount);
+            throw new InvalidAmountException("Сумма должна быть больше 0, получено: " + amount);
         }
         if (amount > balance) {
-            throw new IllegalStateException("Недостаточно средств: баланс " + balance + ", запрошено " + amount);
+            throw new InsufficientFundsException("Недостаточно средств: баланс " + balance + ", запрошено " + amount);
         }
         balance -= amount;
         return balance;
