@@ -1,4 +1,6 @@
-public class CheckingAccount extends Account implements FeeCalculator{
+package Classes;
+import Additions.*;
+public class CheckingAccount extends Account implements FeeCalculator {
     private static final double FEE_RATE = 0.01;
     public CheckingAccount(String id) {
         super(id);

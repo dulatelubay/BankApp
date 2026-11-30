@@ -1,3 +1,5 @@
+package Classes;
+import Additions.*;
 public class SavingsAccount extends Account implements FeeCalculator {
     private final double interestRate;
     private static final double FEE_RATE = 0.02;

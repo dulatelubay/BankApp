@@ -1,3 +1,6 @@
+package Classes;
+import Additions.*;
+
 public abstract class Account {
     private final String id;
     private double balance;
@@ -19,7 +22,7 @@ public abstract class Account {
         balance += amount;
         return balance;
     }
-    public double withdraw(double amount) throws InsufficientFundsException{
+    public double withdraw(double amount) throws InsufficientFundsException {
         if (amount <= 0) {
             throw new InvalidAmountException("Сумма должна быть больше 0, получено: " + amount);
         }
